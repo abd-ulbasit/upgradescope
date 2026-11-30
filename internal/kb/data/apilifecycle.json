@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "k8s.io/api v0.37.1",
+  "generatedFrom": "k8s.io/api v0.37.3",
   "maxKnownK8s": "1.37",
   "entries": [
     {
