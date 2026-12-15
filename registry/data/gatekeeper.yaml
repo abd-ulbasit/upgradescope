@@ -28,8 +28,9 @@ support:
     - https://endoflife.date/gatekeeper
     - https://github.com/open-policy-agent/gatekeeper/blob/master/docs/Release_Management.md#supported-releases
 cycles:
+  - {cycle: "3.24", eol: false, citations: ["https://endoflife.date/gatekeeper"]}
   - {cycle: "3.23", eol: false, citations: ["https://endoflife.date/gatekeeper"]}
-  - {cycle: "3.22", eol: false, citations: ["https://endoflife.date/gatekeeper"]}
+  - {cycle: "3.22", eol: "2026-12-09", citations: ["https://endoflife.date/gatekeeper"]}
   - {cycle: "3.21", eol: "2026-07-09", citations: ["https://endoflife.date/gatekeeper"]}
   - {cycle: "3.20", eol: "2026-03-09", citations: ["https://endoflife.date/gatekeeper"]}
   - {cycle: "3.19", eol: "2025-11-19", citations: ["https://endoflife.date/gatekeeper"]}
