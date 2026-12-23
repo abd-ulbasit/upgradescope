@@ -264,8 +264,8 @@ gh_min=2.68
 # `gh attestation verify`: its --help (once, offline) lists every flag the
 # call passes. Capability, never error text: a gh from before `attestation`
 # fails the --help as an unknown command, and a gh from before --source-ref
-# does not list it; both are no verifier. A newer gh lists a boolean flag
-# with its values (2.108.0: --deny-self-hosted-runners[=true|false]).
+# does not list it; both are no verifier. gh 2.104.0 and later list a boolean
+# flag with its values (--deny-self-hosted-runners[=true|false]).
 gh_can_verify() {
   local help flag
   help=$(gh attestation verify --help 2>&1) || return 1

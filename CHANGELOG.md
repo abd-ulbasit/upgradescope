@@ -34,10 +34,10 @@ only through a new release.
 
 ### Fixed
 
-- The Action verifies provenance with gh 2.108.0, which prints a boolean
-  flag with its values (`--deny-self-hosted-runners[=true|false]`). The
-  Action read that as a gh too old to verify, and without cosign on `PATH`
-  the install failed.
+- The Action verifies provenance with gh 2.104.0 and later, which print a
+  boolean flag with its values (`--deny-self-hosted-runners[=true|false]`).
+  The Action read that as a gh too old to verify, and without cosign on
+  `PATH` the install failed.
 
 ### Security
 

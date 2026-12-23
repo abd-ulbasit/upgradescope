@@ -1253,7 +1253,7 @@ for old in STUB_GH_OLD STUB_GH_NOSOURCEREF; do
   expect "$what is not asked about with verify-provenance: false" 0 "installed upgradescope v9.9.9 from"
   hasnt "$what: verify-provenance: false runs no gh" "$work/calls" "gh "
 done
-# gh 2.108.0 lists a boolean flag with its values
+# gh 2.104.0 and later list a boolean flag with its values
 # (`--deny-self-hosted-runners[=true|false]`): still the flag, so gh verifies.
 verifier="$work/stub-gh:" run install "$work/stub-curl:" STUB_GH_BOOLVALUES=1
 expect "a gh that lists a boolean flag with its values verifies with gh" 0 "provenance OK: $asset (v9.9.9) was built by abd-ulbasit/upgradescope/.github/workflows/release.yml at refs/tags/v9.9.9 (gh attestation verify)"
