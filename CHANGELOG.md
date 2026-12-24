@@ -54,8 +54,8 @@ Action's provenance check with newer versions of `gh`, and marks Karpenter
 - Built with Go 1.26.12 (`go.mod` requires it, and the Dockerfile pins the
   `golang:1.26.12` image by digest). This fixes GO-2026-6809, 6859, 7037,
   7039, 7049, 7051 and 7052 in the standard library.
-- `golang.org/x/net` is v0.64.0, which fixes GO-2026-6860, 6866 and 7051 in
-  it (#443).
+- `golang.org/x/net` is v0.64.0, which fixes GO-2026-6860, 6866, 7051 and
+  7052 in it (#443).
 - The CI-only Renovate validator is 44.181.1, with `overrides` that hold
   `tar`, `domutils`, `css-what`, `glob`, `minimatch` and `semver` at patched
   versions. It is never shipped.
