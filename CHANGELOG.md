@@ -16,6 +16,7 @@ only through a new release.
 ### Project
 
 - The Action examples and the docs pin v0.3.1.
+- upgradescope is archived (December 2026). v0.3.1 is the last release.
 
 ## [0.3.1] - 2026-12-24
 

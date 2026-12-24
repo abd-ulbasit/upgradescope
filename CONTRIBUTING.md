@@ -1,5 +1,7 @@
 # Contributing to upgradescope
 
+**upgradescope is archived (December 2026) and takes no more issues or pull requests; this guide is for working on a fork (Apache-2.0).**
+
 Thanks for helping. This guide gets you from a fresh clone to a green pull
 request. For how the pieces fit together, read
 [`docs/architecture.md`](docs/architecture.md) first. It is short and it names

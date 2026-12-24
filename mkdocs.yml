@@ -17,6 +17,8 @@ copyright: Apache-2.0
 
 theme:
   name: material
+  # main.html adds the announcement bar to every page.
+  custom_dir: hack/docs/overrides
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

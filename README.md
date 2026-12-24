@@ -7,8 +7,23 @@
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/upgradescope)](https://artifacthub.io/packages/search?repo=upgradescope)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-upgradescope tells you, before you upgrade Kubernetes, what will break in
-one cluster, a fleet, or the manifests in a pull request:
+> [!IMPORTANT]
+> **Archived (December 2026).** v0.3.1 is the last release: no more data
+> refreshes or fixes, security fixes included, and no Kubernetes 1.38 data.
+> Use [pluto](https://github.com/FairwindsOps/pluto) (manifests, Helm
+> releases), [kube-upgrade-check](https://github.com/runtimez-com/kube-upgrade-check)
+> (live clusters) and [endoflife.date](https://endoflife.date/).
+>
+> - **The data is frozen.** Changed end-of-life dates, or removed APIs it
+>   lacks, can read as `ready`. A target after 1.37 is never `ready`: it is
+>   `unknown` unless something blocks, and `unknown` fails the gate without
+>   `--allow-incomplete`.
+> - **The chart's agent can read every Secret and ConfigMap in the cluster by
+>   default** (`rbac.helmSecrets=true`). Uninstall it, or set
+>   `rbac.helmSecrets=false`.
+
+upgradescope tells you what a Kubernetes upgrade will break in a cluster, a
+fleet, or a pull request's manifests:
 
 1. **Add-on end of life and compatibility**, from cited data for 34 add-ons:
    the end-of-life date and, where upstream publishes one, the Kubernetes
@@ -17,15 +32,15 @@ one cluster, a fleet, or the manifests in a pull request:
    `status.storedVersions` entries that block the CRD update dropping one.
 3. **Stored Helm release manifests and chart `kubeVersion`**: what the
    installed revision would replay at the target, and charts that exclude it.
-4. **Pull-request and CI gating**: `scan --files` on rendered manifests, with
+4. **Pull-request and CI gating**: `scan --files` on manifests, with
    SARIF, JUnit and GitLab Code Quality output.
 
-Removed and deprecated APIs, version skew and removed in-tree volume plugins
-are checked too. The answer is a verdict (`ready`, `blocked`, or `unknown`
+It also checks removed and deprecated APIs, version skew and removed in-tree
+volume plugins. The answer is a verdict (`ready`, `blocked`, or `unknown`
 when a required check could not run), cited findings and an exit code.
 
 **Documentation: https://abd-ulbasit.github.io/upgradescope/** ·
-every public claim, with the test that proves it: [claims ledger](docs/claims.md)
+claims and their tests: [claims ledger](docs/claims.md)
 
 ![upgradescope scanning rendered manifests](docs/img/demo.gif)
 
@@ -39,13 +54,13 @@ helm install upgradescope oci://ghcr.io/abd-ulbasit/charts/upgradescope --versio
 
 In CI: `uses: abd-ulbasit/upgradescope@v0.3.1`
 ([Marketplace](https://github.com/marketplace/actions/upgradescope-gate),
-[action/README.md](action/README.md)). Every channel and its verification:
+[action/README.md](action/README.md)). Every channel:
 [Install](https://abd-ulbasit.github.io/upgradescope/operations/install/).
 
 Verifying a download:
 
 ```sh
-VERSION=v0.3.1   # the release you downloaded
+VERSION=v0.3.1
 base=https://github.com/abd-ulbasit/upgradescope/releases/download/$VERSION
 curl -fsSLO "$base/upgradescope_linux_amd64.tar.gz"
 curl -fsSLO "$base/checksums.txt"
@@ -58,16 +73,15 @@ sha256sum --ignore-missing -c checksums.txt   # macOS: shasum -a 256 -c --ignore
 
 ## Quickstart
 
-Scan rendered manifests, or your kubeconfig's cluster:
+Scan manifests, or your kubeconfig's cluster:
 
 ```sh
 upgradescope scan --files rendered/ --target 1.37
 upgradescope scan --target 1.37
 ```
 
-Exit code 0: the gate passed; 2: it failed (a blocker, or `unknown`); 1: an
-error. `--fail-on` moves the threshold; `--allow-incomplete` gates on
-findings alone. [CLI in two minutes](https://abd-ulbasit.github.io/upgradescope/getting-started/cli/).
+Exit code 0: passed; 2: failed (a blocker, or `unknown`); 1: an error.
+`--fail-on` moves the threshold; `--allow-incomplete` gates on findings alone. [CLI in two minutes](https://abd-ulbasit.github.io/upgradescope/getting-started/cli/).
 
 Gate pull requests with the Action:
 
@@ -83,12 +97,11 @@ Gate pull requests with the Action:
 ```
 
 [CI gate](https://abd-ulbasit.github.io/upgradescope/getting-started/ci-gate/)
-covers fork and Dependabot pull requests; [`ci/`](ci/) has GitLab CI,
-Jenkins and Azure Pipelines templates
-([Other CI systems](https://abd-ulbasit.github.io/upgradescope/guides/other-ci/)).
+covers fork and Dependabot pull requests; [`ci/`](ci/) has templates for
+[other CI systems](https://abd-ulbasit.github.io/upgradescope/guides/other-ci/).
 
-In the cluster, the chart's agent keeps a `ClusterReadiness` object current
-(`kubectl get ucr`).
+In the cluster, the chart's agent re-evaluates a `ClusterReadiness` object
+(`kubectl get ucr`) every 10 minutes.
 
 **What the agent can touch.** It reads with `get` and `list`, never
 `watch`, and writes only ClusterReadiness objects, their status and that
@@ -115,39 +128,32 @@ namespace with `rbac.helmSecretsNamespaces`, or not at all with
 Where it stops:
 
 - Field-level removals other than in-tree volume plugins
-  (`Service.spec.externalIPs`) are not checked; the table and Markdown
-  reports say so.
+  (`Service.spec.externalIPs`) are not checked; reports say so.
 - The deprecated-API metric shows that a client asked, not which, and only
   on the replica that answered.
-- Add-ons outside the registry are not judged (their images are listed);
-  Helm's sql driver is not read; kubectl client skew is not checked (only
-  audit logs reveal clients).
-- The knowledge base is compiled in: `upgradescope version` prints its
-  newest minor; a later target is `unknown`.
+- Add-ons outside the registry are not judged (images are listed); Helm's
+  sql driver is not read; kubectl client skew is not checked.
+- The knowledge base is compiled in (`upgradescope version` prints its
+  newest minor).
 
 Tested against Kubernetes 1.24 to the newest minor
 ([range](https://abd-ulbasit.github.io/upgradescope/compatibility-policy/#tested-kubernetes-range));
 EKS, GKE, AKS, k3s, RKE2 and OpenShift need no configuration
 ([managed clusters](https://abd-ulbasit.github.io/upgradescope/guides/managed-clusters/)).
-[Verdict and score](https://abd-ulbasit.github.io/upgradescope/concepts/verdict-and-score/)
-has every rule.
+Rules: [verdict and score](https://abd-ulbasit.github.io/upgradescope/concepts/verdict-and-score/).
 
 ## Also included
 
-- **In-cluster agent**: re-evaluates every 10 minutes and keeps a `Ready`
-  condition for `kubectl wait` and GitOps health checks.
-  [In-cluster agent](https://abd-ulbasit.github.io/upgradescope/getting-started/in-cluster/) ·
-  [examples](examples/).
-- **Fleet server**: `upgradescope serve` for history, team rollups, a
-  server-side gate, auditor exports and a dashboard, on SQLite or Postgres.
-  [Fleet server](https://abd-ulbasit.github.io/upgradescope/getting-started/fleet/) ·
-  [dashboard](https://abd-ulbasit.github.io/upgradescope/guides/dashboard/).
-- **Notifications** to Slack or an optionally signed webhook.
-  [Notifications](https://abd-ulbasit.github.io/upgradescope/operations/#notifications).
-- **MCP**: `upgradescope mcp` gives AI assistants read-only tools over the
-  reports. [MCP](https://abd-ulbasit.github.io/upgradescope/getting-started/mcp/).
-- **Outputs**: table, JSON, SARIF, Markdown, JUnit, GitLab Code Quality, and
-  a 0–100 score.
+[In-cluster agent](https://abd-ulbasit.github.io/upgradescope/getting-started/in-cluster/)
+([examples](examples/)) ·
+[fleet server](https://abd-ulbasit.github.io/upgradescope/getting-started/fleet/)
+(`upgradescope serve`, on SQLite or Postgres) ·
+[dashboard](https://abd-ulbasit.github.io/upgradescope/guides/dashboard/) ·
+[notifications](https://abd-ulbasit.github.io/upgradescope/operations/#notifications)
+to Slack or a webhook ·
+[MCP](https://abd-ulbasit.github.io/upgradescope/getting-started/mcp/)
+(`upgradescope mcp`). Outputs: table, JSON, SARIF, Markdown, JUnit, GitLab
+Code Quality, and a 0–100 score.
 
 ## Measured
 
@@ -158,26 +164,24 @@ has every rule.
 | A steady agent tick: 2,001 KWOK nodes, about 14,000 pods, 1,000 Helm releases | 20 API requests, 27.8 MiB read, 2.4 s; 31 requests when it lists every pod | medians, `make bench-agent` at `0b6fec28`, lab A, 2026-10-10; #362 added two lists since (22 and 33, computed) |
 | Binary and archive, linux/amd64 (stripped binary, `.tar.gz`) | 61.5 MiB binary, 18.7 MiB archive | the published v0.2.0 assets (`62603159`), 2026-10-11; the release check fails beyond 2% |
 
-[Scale and cost](https://abd-ulbasit.github.io/upgradescope/operations/scale/#the-readmes-measured-table)
-has each row in full and how to reproduce it;
-[Install](https://abd-ulbasit.github.io/upgradescope/operations/install/#sizes)
-has every platform's size.
+Full rows and reproduction:
+[Scale and cost](https://abd-ulbasit.github.io/upgradescope/operations/scale/#the-readmes-measured-table).
+Every platform's size:
+[Install](https://abd-ulbasit.github.io/upgradescope/operations/install/#sizes).
 
 ## How it compares
 
 pluto, kubent and kubepug find deprecated APIs; Nova, outdated charts; EKS,
 GKE and AKS check their own clusters.
 [kube-upgrade-check](https://github.com/runtimez-com/kube-upgrade-check)
-covers similar live-cluster ground, also from `managedFields` and the
-deprecated-API metric. The
-[comparison](https://abd-ulbasit.github.io/upgradescope/comparison/#kube-upgrade-check)
-has the detail and the sources.
+covers similar live-cluster ground
+([comparison](https://abd-ulbasit.github.io/upgradescope/comparison/#kube-upgrade-check)).
 
 **Use something else when** you need upgrade preflight (drain-blocking
-PodDisruptionBudgets, webhooks with a `Fail` policy; not checked until
+PodDisruptionBudgets, `Fail` webhooks; not checked,
 [#397](https://github.com/abd-ulbasit/upgradescope/issues/397)), or
-control-plane flag, kubelet config and release-note checks on a
-self-managed cluster: kube-upgrade-check does those today.
+control-plane flag, kubelet config and release-note checks:
+kube-upgrade-check does those.
 
 ## Project
 
@@ -189,8 +193,9 @@ self-managed cluster: kube-upgrade-check does those today.
 [REST API](https://abd-ulbasit.github.io/upgradescope/reference/api/) ([OpenAPI](api/openapi.yaml)) ·
 [Compatibility policy](https://abd-ulbasit.github.io/upgradescope/compatibility-policy/)
 
-**Status:** maintenance mode since 15 October 2026: data refreshes and fixes,
-no new features ([roadmap](ROADMAP.md)).
+**Status:** archived. Nobody outside the project was found using it, other
+tools cover most of its checks, and its core problem is shrinking
+([roadmap](ROADMAP.md)). It stays public, read-only and forkable.
 
 The author interned at chkk.io, which sells in this category. upgradescope
 is clean-room: no proprietary code, data, schemas or documents were used,

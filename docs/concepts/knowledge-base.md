@@ -154,6 +154,9 @@ the horizon minor, until you upgrade to a release with a newer KB.
 
 ## How fresh it is
 
+upgradescope is archived (December 2026). The data in v0.3.1 is frozen: the
+refresh described below has ended, and no release will follow.
+
 - A weekly workflow (`kb-refresh`) bumps `k8s.io/api`, regenerates the
   dataset, syncs the registry with endoflife.date and opens a pull request
   for review. Nothing changes the datasets without review, and a failing

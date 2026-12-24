@@ -110,8 +110,9 @@ ready, and the changelog says why the usual notice was not possible.
 
 ## Supported versions
 
-Only the latest minor release gets fixes, as patch releases
+upgradescope is archived (December 2026), so no release gets fixes
 ([SECURITY.md](https://github.com/abd-ulbasit/upgradescope/blob/main/SECURITY.md)).
+The rest of this section describes how v0.3.1 was tested.
 Kubernetes versions: the kind end-to-end suite runs on the oldest and newest
 tested minors for every pull request that changes code (IR-24) and weekly on every minor from 1.29 to
 the newest ([claims ledger](claims.md), IR-04).

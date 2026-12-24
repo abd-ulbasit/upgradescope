@@ -1,5 +1,7 @@
 # upgradescope GitHub Action
 
+**upgradescope is archived (December 2026): v0.3.1 is the last release and its data is frozen, so read the [warnings and alternatives](https://github.com/abd-ulbasit/upgradescope#readme) before you rely on this gate.**
+
 Gates a pull request on Kubernetes upgrade readiness. The action scans
 rendered manifests (`helm template`, `kustomize build`, plain YAML) for APIs
 that are removed or deprecated at a target Kubernetes version. It fails the

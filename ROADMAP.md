@@ -1,42 +1,31 @@
 # Roadmap
 
-Where upgradescope is going from October 2026 into 2027, as four
-milestones. Dates are intentions, not promises; the issues in each
-[milestone](https://github.com/abd-ulbasit/upgradescope/milestones) are the
-current plan, the pinned
-[tracking issue #426](https://github.com/abd-ulbasit/upgradescope/issues/426)
-has the assessment behind it, and a change to the plan is made there, in the
-open, as [GOVERNANCE.md](GOVERNANCE.md#how-decisions-are-made) describes.
+## Status: archived (December 2026)
 
-## Status: maintenance mode (since 15 October 2026)
+upgradescope is archived. v0.3.1 (24 December 2026) is the last release. The
+reasons: nobody outside the project was found using it, and other tools cover
+most of what it checks ([comparison](docs/comparison.md)). Its core problem is
+also shrinking: in its own
+[Helm chart survey](docs/research/helm-chart-survey-2026-10/README.md), none of
+the 42 popular charts that rendered used a removed or deprecated API at
+Kubernetes 1.37.
 
-upgradescope is maintained, not expanded. The evidence since October 2026
-points one way:
+What that means:
 
-- No external users, and no issue from outside the project, in the weeks
-  after v0.2.0.
-- krew-index declined the plugin on 2026-10-13 as overlapping with an
-  existing one ([kubernetes-sigs/krew-index#6411](https://github.com/kubernetes-sigs/krew-index/pull/6411)), and other
-  tools now cover most of a live-cluster upgrade check
-  ([comparison](docs/comparison.md)).
-- The core problem is shrinking: in the
-  [Helm chart survey](docs/research/helm-chart-survey-2026-10/README.md),
-  none of the 42 most-starred charts that rendered uses a removed or
-  deprecated API at Kubernetes 1.37.
+- The repository stays public and read-only. Code, releases, image, chart, docs
+  site and links stay up.
+- There are no further data refreshes, fixes or security fixes, and no
+  Kubernetes 1.38 data.
+- Nothing below is planned any more.
+- Anyone may fork it (Apache-2.0).
 
-What continues: the weekly knowledge-base and registry refresh, Dependabot
-updates and CI; Kubernetes 1.38 data on its release day ([#407](https://github.com/abd-ulbasit/upgradescope/issues/407)) and a
-release when the data changes; security fixes, bug fixes and answers to
-issues.
+## History: the plan before the archive
 
-What is on hold, labelled
-[`on-hold`](https://github.com/abd-ulbasit/upgradescope/issues?q=is%3Aopen+label%3Aon-hold):
-the v0.4.0 features and most of the CNCF-readiness work. They come back if
-users ask for them: open an issue, or add a 👍 to an on-hold one.
-
-What is still active: the survey write-up ([#413](https://github.com/abd-ulbasit/upgradescope/issues/413), [#415](https://github.com/abd-ulbasit/upgradescope/issues/415)), the
-contributions to the projects upgradescope overlaps with ([#419](https://github.com/abd-ulbasit/upgradescope/issues/419)), and
-data corrections for endoflife.date ([#408](https://github.com/abd-ulbasit/upgradescope/issues/408)).
+Everything from here on is the plan written in October 2026, kept as history.
+It described four milestones from October 2026 into 2027, tracked in the
+[milestones](https://github.com/abd-ulbasit/upgradescope/milestones) and in
+[tracking issue #426](https://github.com/abd-ulbasit/upgradescope/issues/426).
+The project was in maintenance mode from 15 October 2026 until the archive.
 
 ## Where upgradescope stands
 
@@ -58,7 +47,7 @@ cheapest way to try upgradescope is the Action, which needs no install.
 So the next releases put add-on depth first, then go looking for users;
 the fleet server, dashboard, team rollups, auditor exports, MCP and the
 score stay, but are not where new effort goes until users ask for them.
-That plan is paused: see the status above.
+That plan was paused on 15 October 2026 and ended with the archive.
 
 ## 1. v0.3.0: add-on data, README and governance
 
