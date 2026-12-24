@@ -32,6 +32,24 @@ only through a new release.
 - The Action examples in the README and the docs, and the README's
   verification example, pin v0.3.0.
 
+### Fixed
+
+- The Action verifies provenance with gh 2.104.0 and later, which print a
+  boolean flag with its values (`--deny-self-hosted-runners[=true|false]`).
+  The Action read that as a gh too old to verify, and without cosign on
+  `PATH` the install failed.
+
+### Security
+
+- Built with Go 1.26.12 (`go.mod` requires it, and the Dockerfile pins the
+  `golang:1.26.12` image by digest). This fixes GO-2026-6809, 6859, 7037,
+  7039, 7049, 7051 and 7052 in the standard library.
+- `golang.org/x/net` is v0.64.0, which fixes GO-2026-6860, 6866 and 7051 in
+  it (#443).
+- The CI-only Renovate validator is 44.181.1, with `overrides` that hold
+  `tar`, `domutils`, `css-what`, `glob`, `minimatch` and `semver` at patched
+  versions. It is never shipped.
+
 ## [0.3.0] - 2026-10-12
 
 A release about add-on data: whether the add-on versions you run are past

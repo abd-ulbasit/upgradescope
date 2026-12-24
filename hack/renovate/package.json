@@ -1,8 +1,16 @@
 {
   "name": "upgradescope-renovate-validator",
   "private": true,
-  "description": "Pins the Renovate release whose renovate-config-validator checks examples/renovate/upgradescope.json (hack/examples-test.sh). Dev-only (Renovate is AGPL-3.0-only and is never shipped) and bumped by hand: .github/dependabot.yml has no npm entry for this directory. Bump the version and the lockfile together: cd hack/renovate && npm install --package-lock-only --ignore-scripts. make renovate-audit (CI's vuln job) fails on any advisory in the lockfile not accepted in osv-scanner.toml.",
+  "description": "Pins the Renovate release whose renovate-config-validator checks examples/renovate/upgradescope.json (hack/examples-test.sh). Dev-only (Renovate is AGPL-3.0-only and is never shipped) and bumped by hand: .github/dependabot.yml has no npm entry for this directory. Bump the version and the lockfile together: cd hack/renovate && npm install --package-lock-only --ignore-scripts. make renovate-audit (CI's vuln job) fails on any advisory in the lockfile not accepted in osv-scanner.toml. The overrides hold transitive packages at patched versions that this Renovate release does not ask for; drop each one when the pinned release asks for that version itself.",
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "glob@>=9": "^14.0.6",
+    "minimatch@>=7": "^11.0.8",
+    "semver@^7": "^7.8.6",
+    "tar": "^8.1.12"
+  },
   "dependencies": {
-    "renovate": "44.148.1"
+    "renovate": "44.181.1"
   }
 }

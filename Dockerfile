@@ -25,9 +25,9 @@ RUN npm ci --no-fund --no-audit
 COPY web/ .
 RUN npm run build
 
-# go.mod requires go1.26.9 and the official image sets GOTOOLCHAIN=local, so
+# go.mod requires go1.26.12 and the official image sets GOTOOLCHAIN=local, so
 # the builder must be at least that patch.
-FROM --platform=$BUILDPLATFORM golang:1.26.9@sha256:f1f0bcc2c524a3ced375fcb4d1ecb7aa371aa7070e112599aaca45cc02d0101b AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12@sha256:32e4116251cf38ec753a68834050bf4c973d3fd6678ffc02a0d932d1bcd4b0f3 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download

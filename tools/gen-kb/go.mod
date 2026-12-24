@@ -1,6 +1,6 @@
 module github.com/abd-ulbasit/upgradescope/tools/gen-kb
 
-go 1.26.2
+go 1.26.12
 
 require (
 	k8s.io/api v0.37.1

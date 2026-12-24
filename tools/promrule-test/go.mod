@@ -1,6 +1,6 @@
 module github.com/abd-ulbasit/upgradescope/tools/promrule-test
 
-go 1.26.2
+go 1.26.12
 
 require (
 	github.com/prometheus/prometheus v0.315.0
