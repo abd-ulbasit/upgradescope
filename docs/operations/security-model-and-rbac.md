@@ -2,7 +2,7 @@
 
 upgradescope reads clusters and writes reports. This page lists exactly what
 each component can reach, and the trade-offs you choose with the chart's
-values. To report a vulnerability, see
+values. upgradescope is archived and gets no security fixes; see
 [SECURITY.md](https://github.com/abd-ulbasit/upgradescope/blob/main/SECURITY.md).
 
 ## The agent's ClusterRole

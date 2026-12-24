@@ -1,5 +1,8 @@
 # Governance
 
+**upgradescope is archived (December 2026). The commitments and processes
+below have ended; they are kept as history and for forks.**
+
 How upgradescope is run today, how decisions are made, and how someone
 becomes a reviewer or a maintainer. It adapts the maintainer-based model of
 the [CNCF project template](https://github.com/cncf/project-template) to a
@@ -14,11 +17,8 @@ sections below say where the one-maintainer case differs.
 
 The maintainer commits to:
 
-- **Security response** within the targets (not an SLA) in
-  [SECURITY.md](SECURITY.md): acknowledgement within 3 business days, an
-  initial assessment within 10, and a fix or mitigation for a confirmed high
-  or critical issue within 30 days of acknowledgement, shipped as a patch
-  release.
+- **Security response**: ended with the archive. There are no more releases
+  or security fixes ([SECURITY.md](SECURITY.md)).
 - **Releases** cut from a tag by the release workflow, signed, with every
   breaking change under Changed in [CHANGELOG.md](CHANGELOG.md), as the
   [compatibility policy](docs/compatibility-policy.md) requires.

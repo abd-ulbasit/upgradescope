@@ -21,8 +21,7 @@ Most contributions are one of these three:
   of the architecture guide before you start.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
-Report security issues privately, as described in [SECURITY.md](SECURITY.md),
-and never in a public issue.
+This repository no longer takes security reports ([SECURITY.md](SECURITY.md)).
 
 ## Development setup
 
