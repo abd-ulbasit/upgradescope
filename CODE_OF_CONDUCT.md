@@ -15,11 +15,7 @@ tolerated.
 To report behaviour that violates the code of conduct, contact the maintainer
 privately:
 
-- Use GitHub's private reporting on this repository:
-  [Security → Report a vulnerability](https://github.com/abd-ulbasit/upgradescope/security/advisories/new).
-  The channel is built for security reports, but it is also the private route
-  for conduct reports. Put "Code of Conduct" in the title.
-- Or contact the maintainer, [@abd-ulbasit](https://github.com/abd-ulbasit),
+- Contact the maintainer, [@abd-ulbasit](https://github.com/abd-ulbasit),
   through the contact details on their GitHub profile.
 
 Reports are kept confidential. The maintainer will respond and act in line

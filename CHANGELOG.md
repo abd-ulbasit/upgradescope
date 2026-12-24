@@ -13,6 +13,11 @@ only through a new release.
 
 ## [Unreleased]
 
+### Project
+
+- The Action examples and the docs pin v0.3.1.
+- upgradescope is archived (December 2026). v0.3.1 is the last release.
+
 ## [0.3.1] - 2026-12-24
 
 A patch release for security fixes. The v0.3.0 binary and image were built

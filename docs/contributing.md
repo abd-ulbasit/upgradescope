@@ -1,18 +1,16 @@
 # How to contribute
 
+**upgradescope is archived (December 2026) and takes no more issues, pull
+requests or security reports. This page is for working on a fork
+(Apache-2.0).**
+
 - **Code**: [CONTRIBUTING.md](https://github.com/abd-ulbasit/upgradescope/blob/main/CONTRIBUTING.md)
   covers the development setup, the tests each change needs, commit and
   pull request conventions, and the design boundaries a change must
   respect. Read the [architecture guide](architecture.md) first.
 - **Add-on data**: add or fix an entry in the add-on registry following
   [registry/CONTRIBUTING.md](https://github.com/abd-ulbasit/upgradescope/blob/main/registry/CONTRIBUTING.md).
-  Every claim needs a public citation. The
-  [add-on request template](https://github.com/abd-ulbasit/upgradescope/issues/new/choose)
-  is the place to ask for one without writing it.
-- **A wrong finding** (a false blocker, a missed removal): open a bug with
-  the `upgradescope version` output and the finding's `key`.
-- **Security issues**: privately, as described in
-  [SECURITY.md](https://github.com/abd-ulbasit/upgradescope/blob/main/SECURITY.md).
+  Every claim needs a public citation.
 
 ## The docs
 

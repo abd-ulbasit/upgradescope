@@ -150,21 +150,23 @@ required `kb-coverage` gap, and the verdict is `unknown`
 after the horizon are projected from `k8s.io/api`'s lifecycle markers, not
 from shipped releases. This is also what happens to
 the in-cluster agent's default target (the next minor) once a cluster runs
-the horizon minor, until you upgrade to a release with a newer KB.
+the horizon minor, and no release with a newer KB will follow.
 
 ## How fresh it is
+
+upgradescope is archived (December 2026). The data in v0.3.1 is frozen: the
+refresh described below has ended, and no release will follow.
 
 - A weekly workflow (`kb-refresh`) bumps `k8s.io/api`, regenerates the
   dataset, syncs the registry with endoflife.date and opens a pull request
   for review. Nothing changes the datasets without review, and a failing
   refresh opens an issue. The regeneration, which runs freshly bumped, unreviewed modules, runs in a separate run per pipeline on a staging branch, not on `main`, so it cannot plant an Actions cache entry that `main` or a release run restores, and its result is checked before the job that opens the PR uses it. It has failed for weeks at a time before ([#23](https://github.com/abd-ulbasit/upgradescope/issues/23)), so
   it is a helper, not a guarantee.
-- A merged refresh changes nothing for users until it is released. There is
-  no fixed release schedule yet; the [changelog](../changelog.md) lists what
-  each release changed in the KB.
-- So the KB in your binary is as fresh as the release you run. Upgrading the
-  binary, image or chart is how you get new removals and EOL dates
-  ([Upgrade](../operations/upgrade.md)).
+- A merged refresh changes nothing for users until it is released. No further
+  release is planned; the [changelog](../changelog.md) lists what each release
+  changed in the KB.
+- So the KB in your binary is as fresh as the release you run. v0.3.1 has the
+  newest data there will be ([Upgrade](../operations/upgrade.md)).
 
 ## What it does not cover
 

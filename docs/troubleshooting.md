@@ -318,6 +318,6 @@ as `https://ops.example.com/upgradescope/`. Check, in order
 
 ## Still stuck
 
-Open an issue with `upgradescope version`, the command you ran, and the
-`NOT ASSESSED` section of the report:
-[new issue](https://github.com/abd-ulbasit/upgradescope/issues/new/choose).
+upgradescope is archived (December 2026) and takes no new issues. Search the
+[existing issues](https://github.com/abd-ulbasit/upgradescope/issues?q=is%3Aissue),
+or fork it.

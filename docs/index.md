@@ -10,13 +10,29 @@ declare they do not support the target. The answer is a verdict (`ready`,
 as a table, JSON, SARIF, Markdown, JUnit or GitLab Code Quality, an exit code for CI, and a
 `ClusterReadiness` object in the cluster.
 
-!!! note "These docs describe v0.3.0"
+!!! warning "upgradescope is archived (December 2026)"
+    v0.3.1 is the last release: no more data refreshes, fixes or security
+    fixes, and no Kubernetes 1.38 data. Use [pluto](https://github.com/FairwindsOps/pluto) for
+    manifests and Helm releases, [kube-upgrade-check](https://github.com/runtimez-com/kube-upgrade-check) for a live
+    cluster, and [endoflife.date](https://endoflife.date/) for end-of-life dates.
+
+    The data is frozen, so answers get less reliable with time. A newly changed
+    end-of-life date, or a removed API the data lacks, can read as `ready`. A
+    target after 1.37 is never `ready`: without blockers it is `unknown`, which
+    fails the gate unless you pass `--allow-incomplete`.
+
+    The chart's agent can read every Secret and ConfigMap in the cluster by
+    default (`rbac.helmSecrets=true`). If you still run it,
+    [uninstall it](operations/uninstall.md), or set `rbac.helmSecrets=false`.
+
+!!! note "These docs describe v0.3.1"
     v0.2.0 is still the first release CI builds, signs and publishes. v0.3.0
-    deepens the add-on registry (34 add-ons, cited Kubernetes ranges, the
-    tested-with KEDA and Kyverno ranges dropped). The docs and the OCI chart
-    pin v0.3.0: the GitHub Action `@v0.3.0`, the examples' `version:` and the
+    deepened the add-on registry (34 add-ons, cited Kubernetes ranges, the
+    tested-with KEDA and Kyverno ranges dropped), and v0.3.1 is the same
+    tool built with a patched Go toolchain. The docs and the OCI chart
+    pin v0.3.1: the GitHub Action `@v0.3.1`, the examples' `version:` and the
     chart's version. The site follows `main`, so a page can describe a change
-    newer than v0.3.0; to try one, build `main`
+    newer than v0.3.1; to try one, build `main`
     (`go install github.com/abd-ulbasit/upgradescope/cmd/upgradescope@main`).
     The chart in a clone defaults to the image of the release it was cut
     for, so to run `main` set an image you build from it.
