@@ -590,7 +590,11 @@ if [ "\${3:-}" = --help ]; then
   echo
   echo "Flags:"
   echo "      --cert-oidc-issuer string   Issuer of the OIDC token (default \"https://token.actions.githubusercontent.com\")"
-  echo "      --deny-self-hosted-runners  Fail verification for attestations generated on self-hosted runners"
+  if [ -n "\${STUB_GH_BOOLVALUES:-}" ]; then
+    echo "      --deny-self-hosted-runners[=true|false]   Fail verification for attestations generated on self-hosted runners"
+  else
+    echo "      --deny-self-hosted-runners  Fail verification for attestations generated on self-hosted runners"
+  fi
   echo "  -o, --owner string              GitHub organization to scope attestation lookup by"
   echo "  -R, --repo string               Repository name in the format <owner>/<repo>"
   echo "      --signer-repo string        Repository of reusable workflow that signed attestation"
@@ -1249,6 +1253,10 @@ for old in STUB_GH_OLD STUB_GH_NOSOURCEREF; do
   expect "$what is not asked about with verify-provenance: false" 0 "installed upgradescope v9.9.9 from"
   hasnt "$what: verify-provenance: false runs no gh" "$work/calls" "gh "
 done
+# gh 2.104.0 and later list a boolean flag with its values
+# (`--deny-self-hosted-runners[=true|false]`): still the flag, so gh verifies.
+verifier="$work/stub-gh:" run install "$work/stub-curl:" STUB_GH_BOOLVALUES=1
+expect "a gh that lists a boolean flag with its values verifies with gh" 0 "provenance OK: $asset (v9.9.9) was built by abd-ulbasit/upgradescope/.github/workflows/release.yml at refs/tags/v9.9.9 (gh attestation verify)"
 # A new gh (2.68 or later) verifies with gh, and cosign is not touched even
 # when it is on PATH.
 verifier="$work/stub-gh:$work/stub-cosign:" run install "$work/stub-curl:"
